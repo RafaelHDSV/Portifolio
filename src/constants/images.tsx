@@ -17,6 +17,7 @@ import tipCalculatorApp from '../assets/tip-calculator-app.png'
 import todoApp from '../assets/todo-app.png'
 import vieiraAnalytics from '../assets/vieira-analytics.png'
 import vieiraCenter from '../assets/vieira-center.png'
+import vieiraStatus from '../assets/vieira-status.png'
 import vital from '../assets/vital.png'
 
 export const images = {
@@ -37,6 +38,7 @@ export const images = {
   booker,
   vieiraCenter,
   vieiraAnalytics,
+  vieiraStatus,
   forge,
   devos,
   vital

@@ -80,6 +80,22 @@ export const projectsConfig: IProjectConfig[] = [
     order: 3
   },
   {
+    key: 'vieira-status',
+    repoName: 'vieira-status',
+    name: 'Vieira Status',
+    image: images.vieiraStatus,
+    description: {
+      pt: 'Statuspage pública dos produtos Vieira: uptime, CI e deploy em uma única URL compartilhável, sem login.',
+      en: 'Public status page for the Vieira products: uptime, CI and deploy on a single shareable URL, no login.'
+    },
+    languages: ['Typescript', 'React', 'Node', 'API'],
+    urlProject: 'https://status.getvieira.com',
+    urlGitHub: 'https://github.com/RafaelHDSV/vieira-status',
+    demoPriority: 'config',
+    forceInclude: true,
+    order: 4
+  },
+  {
     key: 'forge',
     repoName: 'forge',
     name: 'Forge',
