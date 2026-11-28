@@ -22,7 +22,6 @@ export default function LanguagesOptions({
         <div key={idx} className={styles.singleLanguage}>
           <span
             className={styles.language}
-            key={Math.random()}
             style={{
               color: `var(--${language.name})`
             }}

@@ -71,6 +71,8 @@ interface TechIconProps {
   name: string
 }
 
+// Helper puro exportado para teste unitario; nao e componente.
+// eslint-disable-next-line react-refresh/only-export-components
 export function resolveTechIconKey (name: string): string | null {
   const key = name.trim().toLowerCase()
   return key in iconMap ? key : null
