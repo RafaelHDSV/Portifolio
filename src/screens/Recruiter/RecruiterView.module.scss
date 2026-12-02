@@ -126,9 +126,10 @@
 
   strong {
     font-family: $font-cinzel;
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    line-height: 1.1;
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    line-height: 1.15;
     color: var(--color-text-primary);
+    overflow-wrap: anywhere;
   }
 
   span {

@@ -94,7 +94,7 @@ export async function setupGitHubMocks (page: Page): Promise<void> {
         location: 'Sorocaba, SP',
         company: 'AGX Software',
         created_at: '2020-01-01T00:00:00Z',
-        total_private_repos: 0
+        total_private_repos: 12
       })
       return
     }

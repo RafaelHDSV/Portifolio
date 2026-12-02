@@ -3,7 +3,6 @@ import {
   CalendarDotsIcon,
   FilesIcon,
   GithubLogoIcon,
-  LockSimpleIcon,
   MapPinIcon,
   TrayArrowDownIcon,
   TrayArrowUpIcon
@@ -17,6 +16,7 @@ import Container from '../../components/Container/Container'
 import SectionTitle from '../../components/SectionTitle/SectionTitle'
 import { CV_DOWNLOAD_NAME, CV_URL } from '../../constants/cv'
 import useGetMe from '../../hooks/useGetMe'
+import { formatGithubRepoCounts } from '../../utils/formatGithubRepoCounts'
 import styles from './About.module.scss'
 import UserInfoItem from './components/UserInfoItem'
 
@@ -40,6 +40,20 @@ function AboutContent () {
 
   if (loading) return <AboutSkeleton />
   if (!user) return null
+
+  const repoCounts = formatGithubRepoCounts(
+    user.public_repos,
+    user.total_private_repos
+  )
+  const reposValue = repoCounts.hasPrivateBreakdown
+    ? t('about.reposValue', {
+      public: repoCounts.publicRepos,
+      private: repoCounts.privateRepos,
+      total: repoCounts.totalRepos
+    })
+    : t('about.reposValuePublicOnly', {
+      public: repoCounts.publicRepos
+    })
 
   return (
     <Container className={styles.layout}>
@@ -89,16 +103,9 @@ function AboutContent () {
           />
           <UserInfoItem
             icon={FilesIcon}
-            label={t('about.publicRepos')}
-            value={user.public_repos}
+            label={t('about.repos')}
+            value={reposValue}
           />
-          {user.total_private_repos !== undefined && user.total_private_repos > 0 && (
-            <UserInfoItem
-              icon={LockSimpleIcon}
-              label={t('about.privateRepos')}
-              value={user.total_private_repos}
-            />
-          )}
           <UserInfoItem
             icon={CalendarDotsIcon}
             label={t('about.since')}

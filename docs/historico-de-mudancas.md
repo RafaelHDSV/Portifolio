@@ -6,6 +6,13 @@
 
 Use `CHANGELOG.md` na raiz para releases Keep a Changelog. Este arquivo guarda o detalhe por data.
 
+## 2026-12-02
+
+### Contagem público · privado · total
+
+- About e modo recrutador passam a mostrar privados e total ao lado dos públicos quando a API autenticada devolve `total_private_repos`.
+- Helper `formatGithubRepoCounts` + testes Vitest; copy i18n PT/EN.
+
 ## 2026-11-20
 
 ### Topic `hide-portfolio` (Portifolio#94)

@@ -30,6 +30,7 @@ import {
 import useGetMe from '../../hooks/useGetMe'
 import useGitHubProjects from '../../hooks/useGitHubProjects'
 import { isDevelopment } from '../../utils/environment'
+import { formatGithubRepoCounts } from '../../utils/formatGithubRepoCounts'
 import { useRepoLanguages } from '../../hooks/useRepoLanguages'
 import { configToSyntheticRepo } from '../../utils/repoFilters'
 import {
@@ -112,7 +113,21 @@ export default function RecruiterView() {
     window.open('https://github.com/RafaelHDSV?tab=repositories', '_blank')
   }
 
-  const publicRepos = user?.public_repos
+  const repoCounts = user
+    ? formatGithubRepoCounts(user.public_repos, user.total_private_repos)
+    : null
+  const reposStatValue = repoCounts
+    ? repoCounts.hasPrivateBreakdown
+      ? t('recruiter.stats.reposValue', {
+        public: repoCounts.publicRepos,
+        private: repoCounts.privateRepos,
+        total: repoCounts.totalRepos
+      })
+      : String(repoCounts.publicRepos)
+    : '—'
+  const reposStatLabel = repoCounts?.hasPrivateBreakdown
+    ? t('recruiter.stats.reposLabelWithPrivate')
+    : t('recruiter.stats.reposLabel')
 
   return (
     <Fade triggerOnce>
@@ -176,8 +191,8 @@ export default function RecruiterView() {
                   <span>{t('recruiter.stats.yearsLabel')}</span>
                 </div>
                 <div className={styles.statItem}>
-                  <strong>{publicRepos ?? '—'}</strong>
-                  <span>{t('recruiter.stats.reposLabel')}</span>
+                  <strong>{reposStatValue}</strong>
+                  <span>{reposStatLabel}</span>
                 </div>
                 <div className={styles.statItem}>
                   <strong className={styles.statAccent}>

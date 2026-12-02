@@ -3,6 +3,10 @@
 > **Para que serve:** mapa da SPA do portfólio e regra de indexação.
 > **Fonte da verdade:** `src/App.tsx`, `index.html`, `public/robots.txt`, `public/sitemap.xml`.
 
+## Stats GitHub (About + Recrutador)
+
+`useGetMe` lê `/user` com `VITE_GITHUB_ACCESS_TOKEN`. Quando a resposta traz `total_private_repos`, a UI mostra público · privado · total na mesma linha (`formatGithubRepoCounts`). Sem o campo (token ausente), cai só para a contagem pública.
+
 ## SEO e indexação
 
 Site público no apex `https://getvieira.com`. Metadados de crawler (Open Graph, JSON-LD, canonical) ficam no `index.html`. A imagem OG canônica é `/og-pt.png` (1200×630, gerada no build com a marca e o avatar); `/api/og` redireciona por compatibilidade. Não usar um `og.png` genérico neste repo.

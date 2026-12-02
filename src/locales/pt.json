@@ -30,6 +30,9 @@
     "following": "Seguindo",
     "publicRepos": "Repositórios públicos",
     "privateRepos": "Repositórios privados",
+    "repos": "Repositórios",
+    "reposValue": "{{public}} públicos · {{private}} privados · {{total}} total",
+    "reposValuePublicOnly": "{{public}} públicos",
     "since": "Programando desde",
     "downloadCv": "Baixar CV",
     "viewGithub": "Ver no GitHub",
@@ -201,6 +204,8 @@
       "yearsValue": "2+",
       "yearsLabel": "Anos de experiência profissional",
       "reposLabel": "Repositórios públicos no GitHub",
+      "reposLabelWithPrivate": "Públicos · privados · total no GitHub",
+      "reposValue": "{{public}} · {{private}} · {{total}}",
       "scopeValue": "Full-Stack",
       "scopeLabel": "Atuação ponta a ponta"
     },
