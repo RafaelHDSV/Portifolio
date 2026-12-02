@@ -12,6 +12,7 @@ Use `CHANGELOG.md` na raiz para releases Keep a Changelog. Este arquivo guarda o
 
 - About e modo recrutador passam a mostrar privados e total ao lado dos públicos quando a API autenticada devolve `total_private_repos`.
 - Helper `formatGithubRepoCounts` + testes Vitest; copy i18n PT/EN.
+- Fallback GraphQL quando REST `/user` omite o campo (comum em fine-grained PAT) — mesmos 76 privados que `/user/repos` já enxerga.
 
 ## 2026-11-20
 

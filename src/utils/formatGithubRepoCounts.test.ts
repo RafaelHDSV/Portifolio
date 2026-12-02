@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { formatGithubRepoCounts } from './formatGithubRepoCounts'
+import {
+  formatGithubRepoCounts,
+  pickPrivateRepoCount
+} from './formatGithubRepoCounts'
+
+describe('pickPrivateRepoCount', () => {
+  it('returns the first finite candidate', () => {
+    expect(pickPrivateRepoCount(undefined, null, 76)).toBe(76)
+    expect(pickPrivateRepoCount(12, 76)).toBe(12)
+  })
+
+  it('returns undefined when nothing usable is present', () => {
+    expect(pickPrivateRepoCount(undefined, null)).toBeUndefined()
+  })
+})
 
 describe('formatGithubRepoCounts', () => {
   it('returns public-only when private is unknown', () => {

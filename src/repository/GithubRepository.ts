@@ -1,4 +1,5 @@
 import { AxiosRequestConfig } from 'axios'
+import { GITHUB_USERNAME } from '../constants/cv'
 import { githubApi } from '../services/gitHub'
 import {
   IGithubResponseRepo,
@@ -13,6 +14,7 @@ import {
   getCachedRepoLanguages,
   setCachedRepoLanguages
 } from '../utils/githubLanguagesCache'
+import { pickPrivateRepoCount } from '../utils/formatGithubRepoCounts'
 
 function mapRepo (repo: IGithubResponseRepo): IGithubResponseRepo {
   return {
@@ -122,6 +124,50 @@ type BatchLanguageNode = {
 }
 
 class GithubRepositoryClass {
+  /**
+   * Fine-grained / limited tokens often omit REST `total_private_repos` on `/user`
+   * even when they can list private repos. GraphQL `repositories(privacy: PRIVATE)`
+   * still returns the owned count for the authenticated profile.
+   */
+  async getOwnedPrivateRepoCount (login: string = GITHUB_USERNAME): Promise<number | undefined> {
+    const query = `
+      query($login: String!) {
+        user(login: $login) {
+          privateRepos: repositories(
+            privacy: PRIVATE
+            ownerAffiliations: OWNER
+          ) {
+            totalCount
+          }
+        }
+      }
+    `
+
+    try {
+      const response = await githubApi.post<{
+        data?: {
+          user?: {
+            privateRepos?: { totalCount?: number }
+          }
+        }
+        errors?: Array<{ message: string }>
+      }>('/graphql', {
+        query,
+        variables: { login }
+      })
+
+      if (response.data?.errors?.length) {
+        console.error('GraphQL private repo count:', response.data.errors)
+      }
+
+      const count = response.data?.data?.user?.privateRepos?.totalCount
+      return typeof count === 'number' ? count : undefined
+    } catch (err) {
+      console.warn('Failed to fetch private repo count via GraphQL:', err)
+      return undefined
+    }
+  }
+
   async getUserDetails (config?: AxiosRequestConfig): Promise<IUser> {
     try {
       const response = await githubApi.get<IGithubResponseUser>('/user', config)
@@ -136,8 +182,18 @@ class GithubRepositoryClass {
         login,
         name,
         public_repos,
-        total_private_repos
+        total_private_repos,
+        owned_private_repos
       } = response.data
+
+      let privateRepos = pickPrivateRepoCount(
+        total_private_repos,
+        owned_private_repos
+      )
+
+      if (privateRepos === undefined) {
+        privateRepos = await this.getOwnedPrivateRepoCount(login || GITHUB_USERNAME)
+      }
 
       return {
         avatar_url,
@@ -149,7 +205,7 @@ class GithubRepositoryClass {
         login,
         name,
         public_repos,
-        total_private_repos
+        total_private_repos: privateRepos
       }
     } catch (err) {
       console.error(err)

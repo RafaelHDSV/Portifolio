@@ -5,7 +5,7 @@
 
 ## Stats GitHub (About + Recrutador)
 
-`useGetMe` lê `/user` com `VITE_GITHUB_ACCESS_TOKEN`. Quando a resposta traz `total_private_repos`, a UI mostra público · privado · total na mesma linha (`formatGithubRepoCounts`). Sem o campo (token ausente), cai só para a contagem pública.
+`useGetMe` lê REST `/user` com `VITE_GITHUB_ACCESS_TOKEN`. Tokens fine-grained costumam omitir `total_private_repos` mesmo listando privados — nesse caso `getOwnedPrivateRepoCount` busca o total via GraphQL (`repositories(privacy: PRIVATE)`). A UI mostra público · privado · total (`formatGithubRepoCounts`). Sem token / GraphQL falho, cai só na contagem pública.
 
 ## SEO e indexação
 

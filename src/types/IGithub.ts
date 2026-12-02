@@ -29,6 +29,7 @@ export interface IGithubResponseUser {
   public_repos: number
   public_gists: number
   total_private_repos?: number
+  owned_private_repos?: number
   followers: number
   following: number
   created_at: string

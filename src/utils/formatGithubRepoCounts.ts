@@ -5,17 +5,30 @@ export type GithubRepoCounts = {
   hasPrivateBreakdown: boolean
 }
 
+/** First defined REST private-count field wins (`total_private_repos` or `owned_private_repos`). */
+export function pickPrivateRepoCount (
+  ...candidates: Array<number | null | undefined>
+): number | undefined {
+  for (const value of candidates) {
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      return Math.max(0, value)
+    }
+  }
+  return undefined
+}
+
 /**
- * Builds display counts from the authenticated GitHub `/user` payload.
- * Without `total_private_repos` (missing token / public-only), only public is known.
+ * Builds display counts from the authenticated GitHub profile.
+ * Without a private count (REST omitted + GraphQL fallback failed), only public is known.
  */
 export function formatGithubRepoCounts (
   publicRepos: number,
   privateRepos?: number | null
 ): GithubRepoCounts {
   const publicCount = Number.isFinite(publicRepos) ? Math.max(0, publicRepos) : 0
+  const resolvedPrivate = pickPrivateRepoCount(privateRepos)
 
-  if (privateRepos === undefined || privateRepos === null) {
+  if (resolvedPrivate === undefined) {
     return {
       publicRepos: publicCount,
       totalRepos: publicCount,
@@ -23,11 +36,10 @@ export function formatGithubRepoCounts (
     }
   }
 
-  const privateCount = Math.max(0, privateRepos)
   return {
     publicRepos: publicCount,
-    privateRepos: privateCount,
-    totalRepos: publicCount + privateCount,
+    privateRepos: resolvedPrivate,
+    totalRepos: publicCount + resolvedPrivate,
     hasPrivateBreakdown: true
   }
 }
