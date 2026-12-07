@@ -21,10 +21,10 @@
     "@sentry/react": "^11",
     "@emotion/react": "^11.14.0",
     "@phosphor-icons/react": "^2.1.10",
-    "satori": "0.63.2",
+    "satori": "0.64.3",
     "@vieira/analytics": "file:./vendor/vieira-analytics",
     "@vieira/institucional": "file:./vendor/vieira-institucional",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.23",
     "i18next": "^27.2.10",
     "npm": "^12.2.3",
@@ -34,7 +34,7 @@
     "react-dom": "^18.3.1",
     "react-i18next": "^18.0.3",
     "react-icons": "^5.7.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typewriter-effect": "^3.3.0"
   },
   "devDependencies": {
