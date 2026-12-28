@@ -1366,26 +1366,26 @@
   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz#e3fcee093fbb5ce765e1ad088ff4de2889f6f9be"
   integrity sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==
 
-"@sentry/browser-utils@11.28.0":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/browser-utils/-/browser-utils-11.28.0.tgz#cfe8400221431f7bcf0143be31e57945e2ef718d"
-  integrity sha512-Ssl76m9cCySva3sttNfcWuQPkmHfxmoBG00TIjpcaCpak5+tGnTGy4/DPv+oEYTpf/zY+qL7gQM4GMtnu/gjxQ==
+"@sentry/browser-utils@11.29.0":
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/browser-utils/-/browser-utils-11.29.0.tgz#7dbbc38c9e77fb8ae83f340e55d6d0ddecc33db6"
+  integrity sha512-EigaV7AOq6ES7A6Q5gwFzMqE8gRcNO+8JzKoSNf5tGzzB7O7p/jzkrwHyoDLci/82K1cQsQRfL+Z0DLN81Trzw==
   dependencies:
     "@sentry/conventions" "^0.38.0"
-    "@sentry/core" "11.28.0"
+    "@sentry/core" "11.29.0"
     web-vitals "^6.2.3"
 
-"@sentry/browser@11.28.0":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/browser/-/browser-11.28.0.tgz#d12b7e5d0269ea56bcb4e28c9083d1a9307609ce"
-  integrity sha512-La2/5PsuLGPXgcAqzUGnp5W1eqItLIUVLGBMQQIpiJPHa6sapbFgqjD6nnuqBcsYfD4pAEuYEy9pjs6H38ZNXw==
+"@sentry/browser@11.29.0":
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/browser/-/browser-11.29.0.tgz#8604e8e89e44c81c7e843958ce7bbe95c5164ec3"
+  integrity sha512-W6oBsnp7gYkGpkhoAGsneu09JW9MzSiR6mmF69YX2+6IKaexTvQOARGYfjaSc9VydnfEizPDmXXZN02Fezm6cw==
   dependencies:
-    "@sentry/browser-utils" "11.28.0"
+    "@sentry/browser-utils" "11.29.0"
     "@sentry/conventions" "^0.38.0"
-    "@sentry/core" "11.28.0"
-    "@sentry/feedback" "11.28.0"
-    "@sentry/replay" "11.28.0"
-    "@sentry/replay-canvas" "11.28.0"
+    "@sentry/core" "11.29.0"
+    "@sentry/feedback" "11.29.0"
+    "@sentry/replay" "11.29.0"
+    "@sentry/replay-canvas" "11.29.0"
 
 "@sentry/bundler-plugins@11.11.0":
   version "11.11.0"
@@ -1441,19 +1441,19 @@
   dependencies:
     "@sentry/conventions" "^0.36.0"
 
-"@sentry/core@11.28.0":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-11.28.0.tgz#cc4e9963ac06e030f9f8d3e1a0cd4bd56c99f251"
-  integrity sha512-IebFgw19/TPNorKvUY9GFjwTnKt5nSbgoc9qJLmsKIBMwMpQrCCN4JTjA/lG0hGCZarNPDrtRiqxBH/uxVsUUg==
+"@sentry/core@11.29.0":
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-11.29.0.tgz#6ba07fdad3077fb8f8e92012eda382c1f27704c6"
+  integrity sha512-+jenCtqbdbBlX8Zhb9TF4ysq3nfUoSj8+afgK3SNqkUY5rlrQcPAHFYlwNCy6+mrheIIlbwMgDa0G3zoQ7xAhQ==
   dependencies:
     "@sentry/conventions" "^0.38.0"
 
-"@sentry/feedback@11.28.0":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/feedback/-/feedback-11.28.0.tgz#a071d5f303f898b9ddfaf5dc2902e98e84ea0ef5"
-  integrity sha512-QSsFcF6zoc23aApHa+TrjW6ttMqY319IKXzbXOhx0qvFIdXAICZ6BR+EzbNQvFLcxAj7lNmhGxpU6eX7pKxLEg==
+"@sentry/feedback@11.29.0":
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/feedback/-/feedback-11.29.0.tgz#b4e7be1b65c2fabf77ac5e02ed1edc17f1d2a4f8"
+  integrity sha512-co+iHnZnAwru5kTi190DrTczfTJo9bnKZHFn6XLcNY8vK6DhNHRKLy9sQ7l7EYKoxXBcT5G/wWDLs12WJbz8wA==
   dependencies:
-    "@sentry/core" "11.28.0"
+    "@sentry/core" "11.29.0"
 
 "@sentry/node@^11.8.0":
   version "11.11.0"
@@ -1477,30 +1477,30 @@
     "@sentry/core" "11.11.0"
 
 "@sentry/react@^11":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/react/-/react-11.28.0.tgz#9d84777daedb0db2aafeea64affc07b5e9211ac3"
-  integrity sha512-r5YOYwbZZuBqkCs8/6gbB9Lm4hQXWuIiH3lDGXYfgAKlKE5w91u2SuFFBs8FjRkqet225lWsISSQyMivP8sGWw==
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/react/-/react-11.29.0.tgz#33447c0e7ca037c0f6a86df4e0522d740bd4f74a"
+  integrity sha512-hYu4UDodvYi+64b+JmvUyR8Ybjq9Zkkq0QVEJqhDxF3GuBxvmS0k7DMYa1MyU+J7vMa6BcOfLEKVVd7J556s/w==
   dependencies:
-    "@sentry/browser" "11.28.0"
+    "@sentry/browser" "11.29.0"
     "@sentry/conventions" "^0.38.0"
-    "@sentry/core" "11.28.0"
+    "@sentry/core" "11.29.0"
 
-"@sentry/replay-canvas@11.28.0":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/replay-canvas/-/replay-canvas-11.28.0.tgz#339acf5cdf2b6381902e616f302375d65d5fdd2f"
-  integrity sha512-4TCzI3kzMJLFTt4iZ/dCLShcppqX5w4O4v7SKMzAafkIA/fDpfRYto9oraiFgdr6nFaDPgiseU0C0PmplZ/Kyg==
+"@sentry/replay-canvas@11.29.0":
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/replay-canvas/-/replay-canvas-11.29.0.tgz#5f286322d34f96e09306ddc274f640face7cc052"
+  integrity sha512-NCOzTPBT/teWy4MN6mWsQ+HolfvffGAACl0h/fIctNlRVPzpQjJnOJ2E9ivDUTZH3ZXJPk0oaYHnWfgzUy1KKA==
   dependencies:
-    "@sentry/browser-utils" "11.28.0"
-    "@sentry/core" "11.28.0"
-    "@sentry/replay" "11.28.0"
+    "@sentry/browser-utils" "11.29.0"
+    "@sentry/core" "11.29.0"
+    "@sentry/replay" "11.29.0"
 
-"@sentry/replay@11.28.0":
-  version "11.28.0"
-  resolved "https://registry.yarnpkg.com/@sentry/replay/-/replay-11.28.0.tgz#38a52254d158b7248a2899c4d1a2a2a4e9699ad2"
-  integrity sha512-BSbLtjCdj5H1lqi95TjqeUKqnV5uus4zhiPOZPTpBV9ZPIEOn2uuuRbCQgV4DBoJnJNYxQkvZicYgfyW4S178g==
+"@sentry/replay@11.29.0":
+  version "11.29.0"
+  resolved "https://registry.yarnpkg.com/@sentry/replay/-/replay-11.29.0.tgz#d2a5e8f1e908f1b297c77f1da0cd3e3187ed5986"
+  integrity sha512-vkOpkyCE4OFctFThNkZP688S70H8lekRFC+sKK+QaLaHdJOlgBcCQaGFz4fElRnIoPI3Fe7we8j9qIpOF4D68A==
   dependencies:
-    "@sentry/browser-utils" "11.28.0"
-    "@sentry/core" "11.28.0"
+    "@sentry/browser-utils" "11.29.0"
+    "@sentry/core" "11.29.0"
 
 "@sentry/server-runtime-injection@11.11.0":
   version "11.11.0"
@@ -2035,10 +2035,10 @@ axe-core@4.14.0:
   resolved "https://registry.yarnpkg.com/axe-core/-/axe-core-4.14.0.tgz#a9819d3932a8198fbe935d8cbd8afcdfecbcf31d"
   integrity sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ==
 
-axios@^1.22.0:
-  version "1.22.0"
-  resolved "https://registry.yarnpkg.com/axios/-/axios-1.22.0.tgz#eeeb6dac0acfb33ad66680b68ab443f7a9b47f47"
-  integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
+axios@^1.23.0:
+  version "1.23.0"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-1.23.0.tgz#7050cdbeb0e85d68621cb315f5a7eda988df9c0b"
+  integrity sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==
   dependencies:
     follow-redirects "^1.16.2"
     form-data "^4.0.6"
@@ -3351,10 +3351,10 @@ https-proxy-agent@^5.0.1:
     agent-base "6"
     debug "4"
 
-i18next@^27.2.15:
-  version "27.2.15"
-  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.15.tgz#47469e60ccbef9a06c9b756343eb392cf1cc521e"
-  integrity sha512-DugSlmNSb3gaEa7Hm+DZgAJGx8D6U35fadkAbVHTwxL6JGOPX3yS7QfkAFwxzThl2xOoVk1CSRdaLazQ7wm+Ww==
+i18next@^27.2.17:
+  version "27.2.17"
+  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.17.tgz#30ab11c19cc73fa51ae3db540966a8cd0f5de960"
+  integrity sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==
 
 iconv-lite@^0.7.0, iconv-lite@^0.7.2:
   version "0.7.3"
@@ -4931,10 +4931,10 @@ react-dom@^18.3.1:
     loose-envify "^1.1.0"
     scheduler "^0.23.2"
 
-react-i18next@^18.0.3:
-  version "18.0.3"
-  resolved "https://registry.yarnpkg.com/react-i18next/-/react-i18next-18.0.3.tgz#1d85c7a09454f2163acad1bc830d14801f9c500a"
-  integrity sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==
+react-i18next@^18.0.5:
+  version "18.0.5"
+  resolved "https://registry.yarnpkg.com/react-i18next/-/react-i18next-18.0.5.tgz#381e95badf6841b12a57b1351661252e05a8c9f1"
+  integrity sha512-XS4NF9IjE5BbQuRrK5kmcr+p3INDvUhOJZTYnrDx6R36onK61f142x9e3b/OmnAaD8c99n61fKe7guovi8Tjmg==
   dependencies:
     html-parse-stringify "^4.0.1"
 
